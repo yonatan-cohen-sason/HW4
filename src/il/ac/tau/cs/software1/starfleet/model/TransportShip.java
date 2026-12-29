@@ -9,58 +9,34 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class TransportShip implements Spaceship {
+public class TransportShip extends my_abstract_Spaceship {
+	private int cargoCapacity;
+	private int passengerCapacity;
+	private static final int basic_cost = 3000;
+	private static final int cost_per_ton = 5;
+	private static final int cost_per_passenger = 3;
+	private int AnnualMaintenanceCost;
 
 	public TransportShip(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, int cargoCapacity, int passengerCapacity) {
-		// TODO (Question 2): implement
-	}
-
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
+		super(name, commissionYear, maximalSpeed, crewMembers);
+		this.cargoCapacity = cargoCapacity;
+		this.passengerCapacity = passengerCapacity;
+		this.AnnualMaintenanceCost = basic_cost + cost_per_ton * cargoCapacity + cost_per_passenger * passengerCapacity;
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
+		return this.AnnualMaintenanceCost;
 	}
 
 	// How much cargo the ship can carry, in megatons
 	public int getCargoCapacity() {
-		// TODO (Question 2): implement
-		return 0;
+		return this.cargoCapacity;
 	}
 
 	// How many passengers the ship can carry
 	public int getPassengerCapacity() {
-		// TODO (Question 2): implement
-		return 0;
+		return this.passengerCapacity;
 	}
 
 	// TODO (Question 3): ships also need toString, equals and hashCode.

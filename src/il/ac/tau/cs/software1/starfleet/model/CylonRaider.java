@@ -1,5 +1,4 @@
 package il.ac.tau.cs.software1.starfleet.model;
-
 import java.util.List;
 import java.util.Set;
 
@@ -10,52 +9,19 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class CylonRaider implements Spaceship {
+public class CylonRaider extends my_abstract_Spaceship_WithWeapons {
+	private int AnnualMaintenanceCost;
+	private static final int cost_engines = 1200;
+	private static final int basic_cost = 3500;
+	private static final int cost_crewMembers = 500;
 
-	public CylonRaider(String name, int commissionYear, float maximalSpeed, Set<Cylon> crewMembers,
-			List<Weapon> weapons) {
-		// TODO (Question 2): implement
-	}
-
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
+	public CylonRaider(String name, int commissionYear, float maximalSpeed, Set<Cylon> crewMembers,List<Weapon> weapons) {
+		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
+		this.AnnualMaintenanceCost = basic_cost + super.getAnnualMaintenanceCost() + (int) (cost_engines * maximalSpeed) + (int) (cost_crewMembers * crewMembers.size());
 	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	// The weapons that are installed on the ship
-	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
+		return this.AnnualMaintenanceCost;
 	}
 }
