@@ -32,4 +32,9 @@ public class Bomber extends my_abstract_Spaceship_WithWeapons {
 	public int getNumberOfTechnicians() {
 		return this.numberOfTechnicians;
 	}
+
+	@Override
+	public String toString() {
+		return super.toString() + "\n\tNumberOfTechnicians=" + this.numberOfTechnicians;
+	}
 }

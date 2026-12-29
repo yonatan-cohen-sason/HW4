@@ -8,7 +8,7 @@ public abstract class my_abstract_Spaceship implements Spaceship {
     private float maximalSpeed;
     private Set<? extends CrewMember> crewMembers;
     private int FirePower;
-    private final int basic_firepower = 10;
+    private static final int basic_firepower = 10;
     
 
     public my_abstract_Spaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers){
@@ -42,4 +42,24 @@ public abstract class my_abstract_Spaceship implements Spaceship {
     public int getFirePower() {
 		return this.FirePower;
 	}
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Spaceship) {
+            Spaceship other = (Spaceship) obj;
+            return this.name.equals(other.getName());
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.name.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        String str = getClass().getSimpleName() + "\n\tName=" + this.name + "\n\tCommissionYear=" + this.commissionYear + "\n\tMaximalSpeed=" + this.maximalSpeed +"\n\tFirePower=" + this.getFirePower() + "\n\tCrewMembers=" + this.crewMembers.size() + "\n\tAnnualMaintenanceCost=" + this.getAnnualMaintenanceCost();
+        return str;
+    }
 }

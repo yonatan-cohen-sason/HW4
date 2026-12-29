@@ -34,4 +34,9 @@ public abstract class my_abstract_Spaceship_WithWeapons extends my_abstract_Spac
     public int getAnnualMaintenanceCost() {
 		return this.AnnualMaintenanceCost;
 	}
+
+    @Override
+    public String toString() {
+        return super.toString() + "\n\tWeaponArray=" + this.weapons;
+    }
 }
