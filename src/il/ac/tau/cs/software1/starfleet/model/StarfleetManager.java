@@ -1,6 +1,6 @@
 package il.ac.tau.cs.software1.starfleet.model;
-
-
+import java.util.Collections;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -15,8 +15,19 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		ArrayList<Spaceship> fleet_list = new ArrayList<>(fleet);
+		Collections.sort(fleet_list, StarfleetManager::comparator);
+		return fleet_list.stream().map(Spaceship::toString).toList();
+	}
+
+	private static int comparator(Spaceship s1, Spaceship s2) {
+		if (s1.getFirePower() != s2.getFirePower()) {
+			return Integer.compare(s2.getFirePower(), s1.getFirePower());
+		} else if (s2.getCommissionYear() != s1.getCommissionYear()) {
+			return Integer.compare(s2.getCommissionYear(), s1.getCommissionYear());
+		} else {
+			return s1.getName().compareTo(s2.getName());
+		}
 	}
 
 	/**
@@ -27,7 +38,6 @@ public class StarfleetManager {
 		return null;
 
 	}
-
 
 	/**
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
