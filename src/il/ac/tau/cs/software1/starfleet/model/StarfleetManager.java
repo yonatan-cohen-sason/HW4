@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.starfleet.model;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -34,9 +35,16 @@ public class StarfleetManager {
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
-
+		Map<String, Integer> per_class_Map = new HashMap<String,Integer>();
+		for (Spaceship ship:fleet){
+			String ship_type = ship.getClass().getSimpleName();
+			if (per_class_Map.get(ship_type) == null){
+				per_class_Map.put(ship_type, 1);
+			} else {
+				per_class_Map.put(ship_type, 1 + per_class_Map.get(ship_type));
+			}
+		}	
+		return per_class_Map;
 	}
 
 	/**
