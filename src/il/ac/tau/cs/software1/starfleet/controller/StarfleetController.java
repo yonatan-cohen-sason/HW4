@@ -23,11 +23,13 @@ public class StarfleetController {
 		this.view = view;
 
 		fleet.addListener(() -> refresh());
-		refresh();
+		
 		
 		view.setCommissionCallback((form) -> commission(form));
 		view.setDecommissionCallback((ship) -> decommission(ship));
 		view.setReportCallback(() -> report());
+
+		refresh();
 	}
 
 	// Shows the current state of the fleet in the view: the ships, and the status line
